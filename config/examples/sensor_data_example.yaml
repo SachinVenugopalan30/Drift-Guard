@@ -1,0 +1,81 @@
+# Sensor/IoT Data Example Configuration
+# Example: Predicting equipment failure or energy consumption
+
+model:
+  name: "sensor-model"
+  algorithm: "RandomForestRegressor"
+
+  params:
+    n_estimators: 200
+    max_depth: 20
+    min_samples_split: 10
+    random_state: 42
+    n_jobs: -1
+
+data:
+  baseline_path: "data/baseline/sensor_readings.parquet"
+  validation_split: 0.2
+  random_state: 42
+
+  # Predicting energy consumption or remaining useful life
+  target_column: "energy_consumption"
+
+  # Exclude metadata and identifiers
+  drop_columns:
+    - "device_id"
+    - "location_id"
+    - "raw_timestamp"
+
+dataset:
+  auto_detect_types: true
+  datetime_features_enabled: true
+
+  datetime_columns:
+    - "timestamp"
+
+  # Sensor readings are typically numeric
+  numeric_columns:
+    - "temperature"
+    - "humidity"
+    - "pressure"
+    - "vibration"
+    - "voltage"
+    - "current"
+    - "rpm"
+    - "load_factor"
+
+  # Device metadata
+  categorical_columns:
+    - "device_type"
+    - "manufacturer"
+    - "firmware_version"
+    - "maintenance_status"
+
+  max_categorical_cardinality: 30
+  min_numeric_unique_ratio: 0.1
+
+preprocessing:
+  numeric_features:
+    strategy: "robust_scaler"  # Better for sensor data with outliers
+
+  categorical_features:
+    strategy: "one_hot_encoder"
+    handle_unknown: "ignore"
+
+  missing_values:
+    strategy: "median"  # Robust to sensor failures
+
+mlflow:
+  experiment_name: "sensor-energy-prediction"
+  run_name: "sensor-baseline"
+
+  tags:
+    domain: "iot"
+    use_case: "energy_prediction"
+    data_type: "time_series"
+
+  metrics:
+    - "rmse"
+    - "mae"
+    - "r2_score"
+    - "mape"

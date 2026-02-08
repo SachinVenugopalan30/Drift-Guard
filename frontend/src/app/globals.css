@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --surface-950: #0d0d0c;
+    --surface-900: #1a1917;
+    --surface-800: #2a2926;
+    --surface-700: #4a4943;
+    --surface-600: #636159;
+    --surface-400: #98968b;
+    --moss-500: #5a9e60;
+    --moss-400: #7bb380;
+    --amber-400: #f0b23c;
+    --amber-500: #e69c1a;
+    --coral-400: #e87461;
+    --coral-500: #d9533c;
+}
+
+/* Noise texture overlay for atmospheric depth */
+@layer base {
+    body {
+        @apply bg-surface-950 text-surface-50 antialiased;
+        background-image:
+            radial-gradient(
+                ellipse at 20% 0%,
+                rgba(90, 158, 96, 0.06) 0%,
+                transparent 50%
+            ),
+            radial-gradient(
+                ellipse at 80% 100%,
+                rgba(230, 156, 26, 0.04) 0%,
+                transparent 50%
+            );
+    }
+}
+
+/* Scrollbar styling for dark theme */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--surface-900);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--surface-700);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--surface-600);
+}
+
+/* Staggered fade-in utility classes */
+.stagger-1 {
+    animation-delay: 0.05s;
+}
+.stagger-2 {
+    animation-delay: 0.1s;
+}
+.stagger-3 {
+    animation-delay: 0.15s;
+}
+.stagger-4 {
+    animation-delay: 0.2s;
+}
+.stagger-5 {
+    animation-delay: 0.25s;
+}
+.stagger-6 {
+    animation-delay: 0.3s;
+}
+.stagger-7 {
+    animation-delay: 0.35s;
+}
+.stagger-8 {
+    animation-delay: 0.4s;
+}
+
+/* Panel styling - the core card component */
+.panel {
+    @apply bg-surface-900 border border-surface-800 rounded-lg;
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.panel-inner {
+    @apply p-5;
+}
+
+/* Readout styling for monospaced data displays */
+.readout {
+    @apply font-mono text-2xl tracking-tight tabular-nums;
+}
+
+.readout-lg {
+    @apply font-mono text-4xl tracking-tight tabular-nums;
+}
+
+/* Status indicator dot */
+.indicator {
+    @apply inline-block w-2 h-2 rounded-full;
+}
+
+.indicator-healthy {
+    @apply bg-moss-500;
+    box-shadow: 0 0 6px rgba(90, 158, 96, 0.5);
+}
+
+.indicator-warning {
+    @apply bg-amber-400;
+    box-shadow: 0 0 6px rgba(240, 178, 60, 0.5);
+}
+
+.indicator-critical {
+    @apply bg-coral-500;
+    box-shadow: 0 0 6px rgba(217, 83, 60, 0.5);
+}
+
+/* Subtle grain overlay */
+.grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Divider line with subtle gradient */
+.divider {
+    @apply h-px w-full;
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--surface-700),
+        transparent
+    );
+}

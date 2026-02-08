@@ -1,0 +1,80 @@
+# E-commerce Dataset Example Configuration
+# Example: Predicting order value or customer lifetime value
+
+model:
+  name: "ecommerce-model"
+  algorithm: "RandomForestRegressor"
+
+  params:
+    n_estimators: 150
+    max_depth: 15
+    random_state: 42
+    n_jobs: -1
+
+data:
+  baseline_path: "data/baseline/ecommerce_data.parquet"
+  validation_split: 0.2
+  random_state: 42
+
+  # Predicting total order value
+  target_column: "order_total"
+
+  # Exclude identifying columns and leakage risks
+  drop_columns:
+    - "order_id"
+    - "customer_id"
+    - "customer_email"
+    - "created_at"  # Will use order_date instead
+
+dataset:
+  auto_detect_types: true
+  datetime_features_enabled: true
+
+  # Specify datetime column for temporal features
+  datetime_columns:
+    - "order_date"
+
+  # Explicitly mark high-cardinality categoricals
+  categorical_columns:
+    - "product_category"
+    - "payment_method"
+    - "shipping_method"
+    - "customer_segment"
+    - "country"
+    - "device_type"
+
+  # Numeric features (auto-detected if not specified)
+  numeric_columns:
+    - "num_items"
+    - "discount_amount"
+    - "shipping_cost"
+    - "days_since_last_order"
+    - "customer_lifetime_orders"
+
+  max_categorical_cardinality: 100
+  min_numeric_unique_ratio: 0.01
+
+preprocessing:
+  numeric_features:
+    strategy: "standard_scaler"
+
+  categorical_features:
+    strategy: "one_hot_encoder"
+    handle_unknown: "ignore"
+
+  missing_values:
+    strategy: "median"
+
+mlflow:
+  experiment_name: "ecommerce-order-prediction"
+  run_name: "ecommerce-baseline"
+
+  tags:
+    domain: "ecommerce"
+    use_case: "order_value_prediction"
+
+  metrics:
+    - "rmse"
+    - "mae"
+    - "r2_score"
+    - "mape"
